@@ -1,0 +1,15 @@
+﻿<Window x:Class="DragonSword.Companion.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DragonSword.Companion.Desktop"
+        mc:Ignorable="d"
+        Title="DragonSword Companion" Height="450" Width="800">
+    <Grid>
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="20"
+                   Text="Phase 0 contract foundation" />
+    </Grid>
+</Window>

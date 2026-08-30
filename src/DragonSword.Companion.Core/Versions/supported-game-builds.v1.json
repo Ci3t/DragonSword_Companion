@@ -1,0 +1,11 @@
+{
+  "format": "dragon-sword-supported-builds",
+  "formatVersion": 1,
+  "builds": [
+    {
+      "buildId": "windows-x64-current-evidence",
+      "executableSha256": "85e0f6baff78940c53451a282559a9378f6541e24b1cc81cd8caf1556204a52e",
+      "evidenceState": "capture-evidence-only"
+    }
+  ]
+}

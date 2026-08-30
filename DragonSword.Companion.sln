@@ -1,0 +1,78 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DAA51C33-6FBD-4A79-8A5F-FC0601BF90DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Core", "src\DragonSword.Companion.Core\DragonSword.Companion.Core.csproj", "{31488F4F-88C1-4FCD-9549-69032A9AEB43}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Capture", "src\DragonSword.Companion.Capture\DragonSword.Companion.Capture.csproj", "{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Storage", "src\DragonSword.Companion.Storage\DragonSword.Companion.Storage.csproj", "{9C544260-C28C-4457-9F9D-B26AB522626B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Desktop", "src\DragonSword.Companion.Desktop\DragonSword.Companion.Desktop.csproj", "{15C5693A-A695-42ED-B0AE-65E321789339}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{27480A76-F1CD-4451-A8DE-2F3ED8934FA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Core.Tests", "tests\DragonSword.Companion.Core.Tests\DragonSword.Companion.Core.Tests.csproj", "{D8A1A536-884F-4E9F-B02C-97A622C2B710}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Capture.Tests", "tests\DragonSword.Companion.Capture.Tests\DragonSword.Companion.Capture.Tests.csproj", "{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Parity.Tests", "tests\DragonSword.Companion.Parity.Tests\DragonSword.Companion.Parity.Tests.csproj", "{B1C6F1E4-45CB-4D45-82F2-07188FEBA967}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DragonSword.Companion.Ui.Tests", "tests\DragonSword.Companion.Ui.Tests\DragonSword.Companion.Ui.Tests.csproj", "{4F23DF7C-9B98-4B26-A500-491CF2C47577}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31488F4F-88C1-4FCD-9549-69032A9AEB43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31488F4F-88C1-4FCD-9549-69032A9AEB43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31488F4F-88C1-4FCD-9549-69032A9AEB43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31488F4F-88C1-4FCD-9549-69032A9AEB43}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C544260-C28C-4457-9F9D-B26AB522626B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C544260-C28C-4457-9F9D-B26AB522626B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C544260-C28C-4457-9F9D-B26AB522626B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C544260-C28C-4457-9F9D-B26AB522626B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15C5693A-A695-42ED-B0AE-65E321789339}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15C5693A-A695-42ED-B0AE-65E321789339}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15C5693A-A695-42ED-B0AE-65E321789339}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15C5693A-A695-42ED-B0AE-65E321789339}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8A1A536-884F-4E9F-B02C-97A622C2B710}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8A1A536-884F-4E9F-B02C-97A622C2B710}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8A1A536-884F-4E9F-B02C-97A622C2B710}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8A1A536-884F-4E9F-B02C-97A622C2B710}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1C6F1E4-45CB-4D45-82F2-07188FEBA967}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1C6F1E4-45CB-4D45-82F2-07188FEBA967}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1C6F1E4-45CB-4D45-82F2-07188FEBA967}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1C6F1E4-45CB-4D45-82F2-07188FEBA967}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F23DF7C-9B98-4B26-A500-491CF2C47577}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F23DF7C-9B98-4B26-A500-491CF2C47577}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F23DF7C-9B98-4B26-A500-491CF2C47577}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F23DF7C-9B98-4B26-A500-491CF2C47577}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{31488F4F-88C1-4FCD-9549-69032A9AEB43} = {DAA51C33-6FBD-4A79-8A5F-FC0601BF90DA}
+		{A8FD71BC-2F89-4CE0-A616-CCF88A1463F5} = {DAA51C33-6FBD-4A79-8A5F-FC0601BF90DA}
+		{9C544260-C28C-4457-9F9D-B26AB522626B} = {DAA51C33-6FBD-4A79-8A5F-FC0601BF90DA}
+		{15C5693A-A695-42ED-B0AE-65E321789339} = {DAA51C33-6FBD-4A79-8A5F-FC0601BF90DA}
+		{D8A1A536-884F-4E9F-B02C-97A622C2B710} = {27480A76-F1CD-4451-A8DE-2F3ED8934FA3}
+		{DE4BF8C6-8664-439D-92AF-F9B3AA4CDB91} = {27480A76-F1CD-4451-A8DE-2F3ED8934FA3}
+		{B1C6F1E4-45CB-4D45-82F2-07188FEBA967} = {27480A76-F1CD-4451-A8DE-2F3ED8934FA3}
+		{4F23DF7C-9B98-4B26-A500-491CF2C47577} = {27480A76-F1CD-4451-A8DE-2F3ED8934FA3}
+	EndGlobalSection
+EndGlobal
