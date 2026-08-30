@@ -17,6 +17,7 @@ public sealed record NativeOraclePolicyV1(
             "reflected-calc-functions-are-blueprint-dispatchers-not-native-formulas",
             "observer-hook-abi-is-not-a-proven-callable-api",
             "detached-input-safety-and-determinism-are-unproven",
+            "live-ue4ss-account-reflection-traversal-triggered-access-violation",
         ],
         "exact-read-only-capture-plus-pure-csharp-calculation-plus-native-golden-parity");
 }

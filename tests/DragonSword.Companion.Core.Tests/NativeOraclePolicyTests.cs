@@ -13,6 +13,9 @@ public sealed class NativeOraclePolicyTests
         Assert.Contains(
             "observer-hook-abi-is-not-a-proven-callable-api",
             policy.EvidenceReasons);
+        Assert.Contains(
+            "live-ue4ss-account-reflection-traversal-triggered-access-violation",
+            policy.EvidenceReasons);
         Assert.Contains("pure-csharp-calculation", policy.FallbackArchitecture, StringComparison.Ordinal);
     }
 }

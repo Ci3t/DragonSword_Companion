@@ -4,7 +4,7 @@ DragonSword Companion is an offline-first native Windows companion for Dragon Sw
 
 ## Current status
 
-Phase 0 established the solution boundaries and contracts. Phase 1 now verifies exact-one-process discovery, executable hashing, supported-build rejection, and bounded read-only process access. The native calculation oracle is rejected because a safe callable ABI and detached-input behavior are not proven. Live current-sheet and account/inventory reconciliation remain in progress.
+Phase 0 established the solution boundaries and contracts. Phase 1 verified exact-one-process discovery, executable hashing, supported-build rejection, bounded read-only process access, native code identity, and decoded sheet-stat candidates. The native calculation oracle is rejected because a safe callable ABI and detached-input behavior are not proven. Character identity and full live account/inventory reconciliation remain unresolved; the attempted UE4SS reflection route is disabled after a bounded live probe triggered an access violation.
 
 ## Safety boundary
 

@@ -25,8 +25,8 @@ var result = new Phase1ProcessProbeResultV1(
     build.EvidenceState,
     $"0x{ReadOnlyProcessMemory.ProcessAccessMask:X4}",
     true,
-    "unresolved",
-    "Current-sheet identity/stat discovery requires a current-process reflection address; the available UE4SS address was stale.");
+    "not-implemented",
+    "This bounded probe verifies process identity and read access only; current-sheet decoding is a separate read-only capture operation.");
 
 Console.WriteLine(JsonSerializer.Serialize(result, CompanionJson.StrictOptions));
 
