@@ -14,7 +14,7 @@ public sealed partial class SupportedGameBuildManifestTests
         Assert.Equal(SupportedGameBuildManifestV1.CurrentFormatVersion, manifest.FormatVersion);
         var build = Assert.Single(manifest.Builds);
         Assert.Matches("^[0-9a-f]{64}$", build.ExecutableSha256);
-        Assert.Equal("capture-evidence-only", build.EvidenceState);
+        Assert.Equal("process-read-verified", build.EvidenceState);
     }
 
     [Fact]

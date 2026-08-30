@@ -4,7 +4,7 @@ DragonSword Companion is an offline-first native Windows companion for Dragon Sw
 
 ## Current status
 
-Phase 0 establishes the solution boundaries, versioned contracts, read-only capture interface, supported-build manifest, and architecture tests. It does **not** attach to the game, read memory, calculate builds, or implement Phase 1 feasibility work.
+Phase 0 established the solution boundaries and contracts. Phase 1 now verifies exact-one-process discovery, executable hashing, supported-build rejection, and bounded read-only process access. The native calculation oracle is rejected because a safe callable ABI and detached-input behavior are not proven. Live current-sheet and account/inventory reconciliation remain in progress.
 
 ## Safety boundary
 
@@ -23,9 +23,10 @@ dotnet test DragonSword.Companion.sln --configuration Release --no-build
 ## Solution boundaries
 
 - `DragonSword.Companion.Core`: deterministic contracts, validation, provenance, calculation and optimization boundaries; no WPF, process, database, network, or game dependency.
-- `DragonSword.Companion.Capture`: read-only capture contracts only in Phase 0.
+- `DragonSword.Companion.Capture`: exact process identity and bounded read-only process access using `PROCESS_QUERY_INFORMATION | PROCESS_VM_READ` (`0x0410`).
 - `DragonSword.Companion.Storage`: local storage boundary; no implementation in Phase 0.
 - `DragonSword.Companion.Desktop`: native WPF composition root.
 - `tests/`: contract, architecture, capture, parity, and UI test projects.
+- `tools/DragonSword.Companion.Phase1Probe`: a diagnostic process/build/read feasibility probe; it does not write game memory.
 
 No telemetry, account data, captures, logs, or local planning reports belong in the repository.

@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using DragonSword.Companion.Capture.Contracts;
+using DragonSword.Companion.Capture.Memory;
+using DragonSword.Companion.Capture.Processes;
 
 namespace DragonSword.Companion.Capture.Tests;
 
@@ -39,7 +41,7 @@ public sealed class CaptureBoundaryTests
     }
 
     [Fact]
-    public void Phase_zero_capture_contains_no_native_entry_points_or_write_primitives()
+    public void Capture_native_entry_points_are_read_only_and_use_the_exact_access_mask()
     {
         var assembly = typeof(IAccountCaptureReader).Assembly;
         var methods = assembly.GetTypes()
@@ -49,8 +51,15 @@ public sealed class CaptureBoundaryTests
                 BindingFlags.Static |
                 BindingFlags.Instance));
 
-        Assert.DoesNotContain(methods, method => method.GetCustomAttribute<DllImportAttribute>() is not null);
+        var nativeMethods = methods
+            .Where(method => method.GetCustomAttribute<DllImportAttribute>() is not null)
+            .Select(method => method.Name)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        Assert.Equal(["OpenProcess", "ReadProcessMemory"], nativeMethods);
         Assert.DoesNotContain(methods, method => method.GetCustomAttribute<LibraryImportAttribute>() is not null);
+        Assert.Equal(0x0410u, ReadOnlyProcessMemory.ProcessAccessMask);
 
         var sourceRoot = Path.Combine(FindRepositoryRoot(), "src", "DragonSword.Companion.Capture");
         var source = Directory.EnumerateFiles(sourceRoot, "*.cs", SearchOption.AllDirectories)
@@ -70,6 +79,16 @@ public sealed class CaptureBoundaryTests
         {
             Assert.DoesNotContain(source, text => text.Contains(term, StringComparison.Ordinal));
         }
+    }
+
+    [Fact]
+    public void Process_selection_rejects_zero_or_multiple_matches()
+    {
+        Assert.Throws<GameProcessSelectionException>(() =>
+            ExactProcessSelection.SelectExactlyOne(Array.Empty<int>()));
+        Assert.Equal(7, ExactProcessSelection.SelectExactlyOne([7]));
+        Assert.Throws<GameProcessSelectionException>(() =>
+            ExactProcessSelection.SelectExactlyOne([7, 8]));
     }
 
     private static string FindRepositoryRoot()
