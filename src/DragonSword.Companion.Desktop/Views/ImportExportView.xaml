@@ -1,0 +1,43 @@
+<UserControl x:Class="DragonSword.Companion.Desktop.Views.ImportExportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="30,26,30,34">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0">
+            <StackPanel>
+                <Border Width="50" Height="50" CornerRadius="14" Background="{StaticResource AccentMutedBrush}" HorizontalAlignment="Left">
+                    <TextBlock Text="↓" FontSize="24" Foreground="{StaticResource AccentBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="Import snapshot" FontSize="19" FontWeight="SemiBold" Margin="0,18,0,7" />
+                <TextBlock Text="Open a versioned, validated local companion snapshot. Invalid or incomplete ownership links will fail closed."
+                           TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+                <Button Content="Choose JSON file" IsEnabled="{Binding CanImport}" Margin="0,24,0,0"
+                        HorizontalAlignment="Left" Style="{StaticResource PrimaryButtonStyle}" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="10,0,0,0">
+            <StackPanel>
+                <Border Width="50" Height="50" CornerRadius="14" Background="{StaticResource AccentMutedBrush}" HorizontalAlignment="Left">
+                    <TextBlock Text="↑" FontSize="24" Foreground="{StaticResource AccentBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="Export sanitized copy" FontSize="19" FontWeight="SemiBold" Margin="0,18,0,7" />
+                <TextBlock Text="Remove process identity, paths, runtime metadata, and unnecessary local identifiers before writing a user-selected file."
+                           TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+                <Button Content="Export JSON" IsEnabled="{Binding CanExport}" Margin="0,24,0,0"
+                        HorizontalAlignment="Left" Style="{StaticResource PrimaryButtonStyle}" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.ColumnSpan="2" VerticalAlignment="Bottom" Style="{StaticResource CardStyle}"
+                Background="{StaticResource AccentMutedBrush}" Margin="0,24,0,0">
+            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+        </Border>
+    </Grid>
+</UserControl>

@@ -4,7 +4,7 @@ DragonSword Companion is an offline-first native Windows companion for Dragon Sw
 
 ## Current status
 
-Phase 0 established the solution boundaries and contracts. Phase 1 verified exact-one-process discovery, executable hashing, supported-build rejection, bounded read-only process access, native code identity, and decoded sheet-stat candidates. The native calculation oracle is rejected because a safe callable ABI and detached-input behavior are not proven. Character identity and full live account/inventory reconciliation remain unresolved; the attempted UE4SS reflection route is disabled after a bounded live probe triggered an access violation.
+Phase 0 established the solution boundaries and contracts. Phase 1 selected the safe external read-only capture path and rejected the native calculation oracle. Phase 2 adds the offline native Windows shell with seven navigable pages, a validated synthetic fixture, large virtualized inventory preview, cancellable progress UX, and explicit unresolved states. The shell never connects to the game automatically and does not claim fixture values are live account data.
 
 ## Safety boundary
 

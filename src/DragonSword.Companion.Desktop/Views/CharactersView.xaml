@@ -1,0 +1,58 @@
+<UserControl x:Class="DragonSword.Companion.Desktop.Views.CharactersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,26,30,34">
+            <Border Style="{StaticResource CardStyle}" Background="{StaticResource AccentMutedBrush}" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+            </Border>
+            <ItemsControl ItemsSource="{Binding Characters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Width="330" Margin="0,0,16,16">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="48" Height="48" CornerRadius="13" Background="{StaticResource AccentMutedBrush}">
+                                        <TextBlock Text="{Binding Initials}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayName}" FontSize="17" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding EvidenceLabel}" FontSize="11" Foreground="{StaticResource AccentBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                                <UniformGrid Columns="2" Margin="0,20,0,18">
+                                    <StackPanel>
+                                        <TextBlock Text="LEVEL" FontSize="10" Foreground="{StaticResource MutedTextBrush}" />
+                                        <TextBlock Text="{Binding Level}" FontSize="22" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="AWAKENING" FontSize="10" Foreground="{StaticResource MutedTextBrush}" />
+                                        <TextBlock Text="{Binding Awakening}" FontSize="22" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </UniformGrid>
+                                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+                                    <StackPanel>
+                                        <TextBlock Foreground="{StaticResource MutedTextBrush}">
+                                            <Run Text="Equipment " /><Run Text="{Binding EquipmentCount}" /><Run Text="  ·  Runes " /><Run Text="{Binding RuneCount}" />
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding KarmaName}" Margin="0,7,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

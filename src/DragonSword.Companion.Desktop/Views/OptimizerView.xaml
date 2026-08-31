@@ -1,0 +1,84 @@
+<UserControl x:Class="DragonSword.Companion.Desktop.Views.OptimizerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="30,24,30,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*" />
+                <ColumnDefinition Width="1.05*" />
+                <ColumnDefinition Width="1.2*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Build inputs" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="Character" Margin="0,16,0,6" Foreground="{StaticResource MutedTextBrush}" />
+                    <ComboBox ItemsSource="{Binding Characters}" DisplayMemberPath="DisplayName" SelectedIndex="0" />
+                    <TextBlock Text="Objective" Margin="0,13,0,6" Foreground="{StaticResource MutedTextBrush}" />
+                    <ComboBox SelectedIndex="0">
+                        <ComboBoxItem Content="Expected damage (preview)" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="8,0">
+                <StackPanel>
+                    <TextBlock Text="Scenario" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="Target" Margin="0,16,0,6" Foreground="{StaticResource MutedTextBrush}" />
+                    <ComboBox SelectedIndex="0">
+                        <ComboBoxItem Content="Target catalog unresolved" />
+                    </ComboBox>
+                    <CheckBox Content="Allow gear from other characters" Margin="0,15,0,0" Foreground="{StaticResource PrimaryTextBrush}" />
+                    <CheckBox Content="Respect locked items" IsChecked="True" Margin="0,9,0,0" Foreground="{StaticResource PrimaryTextBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="8,0,0,0" Background="{StaticResource AccentMutedBrush}">
+                <StackPanel>
+                    <TextBlock Text="Current vs recommended" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="Unavailable" FontSize="28" FontWeight="SemiBold" Margin="0,17,0,3" />
+                    <TextBlock Text="The Phase 4 deterministic calculation engine is required before scores or damage deltas can be shown."
+                               TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,16" Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding Status}" />
+                    <ProgressBar Value="{Binding Progress}" Maximum="100" Margin="0,9,20,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Run layout preview" Command="{Binding RunPreviewCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" />
+                    <Button Content="Cancel" Command="{Binding CancelCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="0">
+            <DataGrid ItemsSource="{Binding Results}" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="50" />
+                    <DataGridTextColumn Header="Build" Binding="{Binding BuildName}" Width="1.4*" />
+                    <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="*" />
+                    <DataGridTextColumn Header="Changes" Binding="{Binding ChangeSummary}" Width="1.3*" />
+                    <DataGridTextColumn Header="Evidence" Binding="{Binding EvidenceLabel}" Width="1.5*" />
+                    <DataGridCheckBoxColumn Header="Pinned" Binding="{Binding IsPinned}" Width="80" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
